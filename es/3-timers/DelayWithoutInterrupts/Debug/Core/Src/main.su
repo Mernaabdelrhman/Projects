@@ -1,0 +1,7 @@
+../Core/Src/main.c:55:5:main	8	static
+../Core/Src/main.c:80:6:DelayMs	24	static
+../Core/Src/main.c:109:6:INITLED	4	static
+../Core/Src/main.c:122:6:SystemClock_Config	160	static
+../Core/Src/main.c:169:13:MX_USART2_UART_Init	8	static
+../Core/Src/main.c:204:13:MX_GPIO_Init	48	static
+../Core/Src/main.c:244:6:Error_Handler	4	static,ignoring_inline_asm
