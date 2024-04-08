@@ -1,31 +1,30 @@
 #ifndef __LINKEDLISTH__
 #define __LINKEDLISTH__
 
-struct item
-{
-    int value=0;
-public:
-    static int counter;
-    item *next;
-    int getValue();
-};
+#include "Item.h"
 
 class LinkedList
 {
-private:
-    item *head,*tail;
 public:
-    LinkedList()
-    {
-        head = 0;
-        tail = 0;
-    }
+    LinkedList();
 
     int addFirst(int value);
+    int addLast(int value);
+    int addAfter(Item *c_item, int value);
     void showList();
     int getHeadValue();
+    Item *getHead() const;
+    Item *getTail() const;
+    int remFirst();
+    int remLast();
+    void remAfter(Item *c_item);
     int getTailValue();
+    int getSize() const;
+    bool isEmpty() const;
+    void clean();
+
+private:
+    Item *head, *tail;
 };
 
 #endif
-
