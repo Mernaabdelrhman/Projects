@@ -1,0 +1,10 @@
+in1
+Maximum sum is 40
+in2
+Maximum sum is 12090
+in3
+Maximum sum is 7033
+in4
+Maximum sum is 2942
+in5
+Maximum sum is 1443489314747
