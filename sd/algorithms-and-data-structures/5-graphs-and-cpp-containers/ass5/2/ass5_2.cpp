@@ -17,7 +17,7 @@ int findShortestPath(int N, const vector<vector<int>>& adj) {
         q.pop();
         
         for (int neighbor : adj[current]) {
-            if (distance[neighbor] == INT_MAX) { // If neighbor hasn't been visited
+            if (distance[neighbor] == INT_MAX) {
                 distance[neighbor] = distance[current] + 1;
                 q.push(neighbor);
             }
@@ -50,6 +50,11 @@ int main() {
         } else {
             cout << shortest_path_length << endl;
         }
+        
+        for (auto& neighbors : adj) {
+            neighbors.clear();
+        }
+        adj.clear();
     }
     
     return 0;

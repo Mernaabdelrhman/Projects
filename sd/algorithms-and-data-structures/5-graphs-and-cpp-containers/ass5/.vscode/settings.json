@@ -1,6 +1,8 @@
 {
     "files.associations": {
         "utility": "cpp",
-        "unordered_map": "cpp"
+        "unordered_map": "cpp",
+        "xhash": "cpp",
+        "vector": "cpp"
     }
 }

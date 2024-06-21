@@ -1,5 +1,6 @@
 #include <iostream>
 #include <unordered_map>
+#include <unordered_set>
 #include <algorithm>
 
 using namespace std;
@@ -16,11 +17,15 @@ void addNode(unordered_map<int, TreeNode*>& nodes, int parent, int left, int rig
         nodes[parent] = new TreeNode(parent);
     }
     if (left != 0) {
-        nodes[left] = new TreeNode(left);
+        if (nodes.find(left) == nodes.end()) {
+            nodes[left] = new TreeNode(left);
+        }
         nodes[parent]->left = nodes[left];
     }
     if (right != 0) {
-        nodes[right] = new TreeNode(right);
+        if (nodes.find(right) == nodes.end()) {
+            nodes[right] = new TreeNode(right);
+        }
         nodes[parent]->right = nodes[right];
     }
 }
@@ -32,6 +37,17 @@ int findDepth(TreeNode* root) {
     int leftDepth = findDepth(root->left);
     int rightDepth = findDepth(root->right);
     return max(leftDepth, rightDepth) + 1;
+}
+
+void deleteTree(TreeNode* root, unordered_set<TreeNode*>& deletedNodes) {
+    if (root == nullptr || deletedNodes.find(root) != deletedNodes.end()) {
+        return;
+    }
+    deleteTree(root->left, deletedNodes);
+    deleteTree(root->right, deletedNodes);
+    deletedNodes.insert(root);
+    delete root;
+    root = nullptr; // putting the root to nullptr to prevent double free()
 }
 
 int main() {
@@ -49,6 +65,14 @@ int main() {
     TreeNode* root = nodes[1];
     int depth = findDepth(root);
     
-    cout << "depth is " << depth << endl;
+    cout << "Depth is " << depth << endl;
+
+    // Clean up the nodes in the unordered_map
+    unordered_set<TreeNode*> deletedNodes;  // to keep track of deleted nodes
+    for (auto& pair : nodes) {
+        deleteTree(pair.second, deletedNodes);  //  delete each node and its children
+    }
+    nodes.clear();  // Clear the unordered_map 
+
     return 0;
 }
